@@ -1,0 +1,32 @@
+{
+	"admin": {
+		"algo": "sha256",
+		"salt": "7xTI",
+		"hash": "cc4843c68a1244d8862c49c6037f5726805c2bf36b4e86e1c34d698d415cf256"
+	},
+	"edwin": {
+		"algo": "sha256",
+		"salt": "7xTI",
+		"hash": "cc4843c68a1244d8862c49c6037f5726805c2bf36b4e86e1c34d698d415cf256"
+	},
+	"niclas": {
+		"algo": "sha256",
+		"salt": "9cdf67da8b4fb32735fd9c6f384b4bdf",
+		"hash": "da739db996284ee9d207540cdc9620ed7bc75e13454cc1cb42f1f1eff8c25349"
+	},
+	"edwin1": {
+		"algo": "sha256",
+		"salt": "9ae3fd93f39b37479d232f0b477b3d8c",
+		"hash": "cbe10db2986e21f5e38eb310daec677884f678d202d2c5eb14e6bab96b0a9b4d"
+	},
+	"raul": {
+		"algo": "sha256",
+		"salt": "b8393b166e188714d0da4b2d7140aeab",
+		"hash": "54d21a836b7774c4998ba1724f4b7979fff8f04174d063a399b87972b778d271"
+	},
+	"marko": {
+		"algo": "sha256",
+		"salt": "2471a51cd88899319bfb64d37ff005d9",
+		"hash": "681599674b5065b3d7dbe5735f8ad78da333642839a0812c38923941003077f8"
+	}
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Täglicher Gesundheits-Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <!-- AUTH PAGES -->
+        <div id="authPages" class="auth-container">
+            <!-- LOGIN -->
+            <div id="loginPage" class="auth-box">
+                <h2>Gesundheits-Tracker</h2>
+                <p class="auth-subtitle">Melde dich an</p>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Benutzername:</label>
+                        <input type="text" id="login-username" placeholder="Benutzername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Passwort:</label>
+                        <input type="password" id="login-password" placeholder="Passwort" required>
+                    </div>
+                    <input type="submit" value="Anmelden">
+                    <p id="loginError" class="error-message"></p>
+                </form>
+                <p class="auth-link">Noch kein Konto? <a onclick="switchToRegister()">Hier registrieren</a></p>
+            </div>
+
+            <!-- REGISTER -->
+            <div id="registerPage" class="auth-box hidden">
+                <h2>Gesundheits-Tracker</h2>
+                <p class="auth-subtitle">Neues Konto erstellen</p>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label>Benutzername:</label>
+                        <input type="text" id="register-username" placeholder="Benutzername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Passwort:</label>
+                        <input type="password" id="register-password" placeholder="Passwort (min. 3 Zeichen)" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Passwort wiederholen:</label>
+                        <input type="password" id="register-password-confirm" placeholder="Passwort wiederholen" required>
+                    </div>
+                    <input type="submit" value="Registrieren">
+                    <p id="registerError" class="error-message"></p>
+                    <p id="registerSuccess" class="success-message"></p>
+                </form>
+                <p class="auth-link">Du hast schon ein Konto? <a onclick="switchToLogin()">Hier anmelden</a></p>
+            </div>
+        </div>
+
+        <!-- APP PAGES -->
+        <div id="appPages" class="hidden">
+            <!-- HEADER -->
+            <header>
+                <h1>Täglicher Gesundheits-Tracker</h1>
+                <div class="user-info">
+                    <span id="username-display">Benutzer</span>
+                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                </div>
+            </header>
+
+            <!-- NAVIGATION -->
+            <nav>
+                <ul>
+                    <li><a class="nav-link active" onclick="showPage('dashboard')" data-page="dashboard">Dashboard</a></li>
+                    <li><a class="nav-link" onclick="showPage('entries')" data-page="entries">Einträge</a></li>
+                    <li><a class="nav-link" onclick="showPage('statistics')" data-page="statistics">Statistiken</a></li>
+                </ul>
+            </nav>
+
+            <!-- MAIN CONTENT -->
+            <main>
+                <!-- DASHBOARD -->
+                <section id="dashboard" class="page">
+                    <h2 class="page-title">Dashboard</h2>
+                    <p class="page-subtitle">Erfasse deine täglichen Gesundheitsdaten</p>
+
+                    <div class="dashboard-grid">
+                        <!-- FORM -->
+                        <div class="card">
+                            <h3>Neuer Eintrag</h3>
+                            <form id="healthForm">
+                                <div class="form-group">
+                                    <label>Schritte:</label>
+                                    <input type="number" id="steps" placeholder="z.B. 8000" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Wasser (ml):</label>
+                                    <input type="number" id="water" placeholder="z.B. 2000" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Schlaf (Stunden):</label>
+                                    <input type="number" id="sleep" placeholder="z.B. 8" step="0.5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Stimmung:</label>
+                                    <select id="mood" required>
+                                        <option value="">-- Wählen --</option>
+                                        <option value="sehr gut">Sehr gut</option>
+                                        <option value="gut">Gut</option>
+                                        <option value="neutral">Neutral</option>
+                                        <option value="schlecht">Schlecht</option>
+                                    </select>
+                                </div>
+                                <input type="submit" value="Speichern" class="btn-primary">
+                            </form>
+                        </div>
+
+                        <!-- TODAY SUMMARY -->
+                        <div class="card">
+                            <h3>Heute's Übersicht</h3>
+                            <div id="todaySummary">
+                                <p style="color: #999;">Noch keine Daten für heute</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ENTRIES -->
+                <section id="entries" class="page" style="display: none;">
+                    <h2 class="page-title">Alle Einträge</h2>
+                    <p class="page-subtitle">Verwalte und bearbeite deine Gesundheitsdaten</p>
+
+                    <div class="card">
+                        <h3>Einträge</h3>
+                        <ul id="entriesList" class="entry-list">
+                            <li>Lädt...</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- STATISTICS -->
+                <section id="statistics" class="page" style="display: none;">
+                    <h2 class="page-title">Statistiken</h2>
+                    <p class="page-subtitle">Deine Gesundheitstrends</p>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h4>Durchschnittliche Schritte</h4>
+                            <p id="stat-steps" class="stat-value">--</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Durchschn. Wassermenge</h4>
+                            <p id="stat-water" class="stat-value">--</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Durchschnittlicher Schlaf</h4>
+                            <p id="stat-sleep" class="stat-value">--</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Häufigste Stimmung</h4>
+                            <p id="stat-mood" class="stat-value">--</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Detaillierte Übersicht (letzte 7 Tage)</h3>
+                        <div class="stats-table">
+                            <table id="statsTableBody">
+                                <thead>
+                                    <tr>
+                                        <th>Datum</th>
+                                        <th>Schritte</th>
+                                        <th>Wasser</th>
+                                        <th>Schlaf</th>
+                                        <th>Stimmung</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="5">Lädt...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- FOOTER -->
+            <footer>
+                <p>&copy; 2025 Täglicher Gesundheits-Tracker | BBB IT-School</p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

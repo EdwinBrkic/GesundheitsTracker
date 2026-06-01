@@ -1,0 +1,22 @@
+{
+	"entries": [
+		{
+			"id": "1764838495470",
+			"steps": 100,
+			"water": 200,
+			"sleep": 3,
+			"mood": "neutral",
+			"date": "2025-12-04",
+			"username": "raul"
+		},
+		{
+			"id": "1764840259761",
+			"steps": 1000,
+			"water": 2000,
+			"sleep": 8,
+			"mood": "sehr gut",
+			"date": "2025-12-04",
+			"username": "raul"
+		}
+	]
+}

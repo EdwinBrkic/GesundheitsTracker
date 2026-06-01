@@ -1,0 +1,13 @@
+{
+  "name": "gesundheits-tracker",
+  "version": "1.0.0",
+  "description": "Täglicher Gesundheits-Tracker mit BBB json-backend",
+  "scripts": {
+    "start": "npx @bfsbbb/json-backend --accounts-file accounts.json",
+    "start:jwt": "cross-env JSON_BACKEND_JWT_SECRET=1f6d9a71572d4b0fb3e0ea6921a8c9cd1de7268a9d3f4c56b12ad7a3d68fa4bd npx @bfsbbb/json-backend --accounts-file accounts.json"
+  },
+  "devDependencies": {
+    "@bfsbbb/json-backend": "1.1.0",
+    "cross-env": "^7.0.3"
+  }
+}
